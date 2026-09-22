@@ -10,235 +10,268 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 
     <style>
-        *,
-        *::before,
-        *::after {
+        :root {
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --surface-soft: #f7f7f7;
+            --border: #e8e8e8;
+            --border-hover: #d7d7d7;
+            --text: #111111;
+            --muted: #737373;
+            --light: #a3a3a3;
+            --danger: #b42318;
+            --danger-bg: #fff7f6;
+            --radius: 10px;
+        }
+
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        :root {
-            --bg: #fafafa;
-            --dot: #d1d5db;
-            --border: #e5e7eb;
-            --border-med: #d1d5db;
-            --text: #111111;
-            --text-muted: #6b7280;
-            --text-light: #9ca3af;
-            --card: #ffffff;
-            --surface: #f4f4f5;
-            --accent: #111111;
-            --green: #15803d;
-            --green-bg: #f0fdf4;
-            --green-border: #bbf7d0;
-            --red: #b91c1c;
-            --red-bg: #fef2f2;
-            --red-border: #fecaca;
-            --radius: 12px;
-            --radius-sm: 8px;
+        html {
+            min-height: 100%;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.2px);
-            background-size: 22px 22px;
-            color: var(--text);
             min-height: 100vh;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            padding: clamp(20px, 5vw, 52px) clamp(14px, 4vw, 24px);
-        }
-
-        .back-link {
-            width: 100%;
-            max-width: 760px;
-            margin-bottom: 20px;
-        }
-
-        .back-link a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-
-        .back-link a:hover {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
             color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        .app-header {
-            width: 100%;
-            max-width: 760px;
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ── Main page ── */
+
+        .page {
+            min-height: 100vh;
+            padding: 40px 24px 70px;
+        }
+
+        .page-inner {
+            width: min(100%, 980px);
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb + back on same row */
+        .top-bar {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
             gap: 12px;
-            margin-bottom: 24px;
         }
 
-        .logo-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: var(--text);
-            color: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 18px;
-            flex-shrink: 0;
+        .breadcrumb {
+            color: #999;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .02em;
         }
 
-        .app-header h1 {
-            font-size: 22px;
+        .welcome-back {
+            border: 0;
+            background: transparent;
+            color: #888;
+            padding: 4px 0;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color .15s ease;
+            white-space: nowrap;
+        }
+
+        .welcome-back:hover {
+            color: #111;
+        }
+
+        .hero {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.05;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            letter-spacing: -.055em;
         }
 
-        .app-header p {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 2px;
+        .hero p {
+            max-width: 620px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            letter-spacing: -.01em;
         }
 
-        .card {
+        .tool-section {
             width: 100%;
-            max-width: 760px;
-            background: var(--card);
+        }
+
+        .section-title {
+            margin-bottom: 13px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            color: #8a8a8a;
+        }
+
+        .tool-card {
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: clamp(18px, 4vw, 28px);
+            background: var(--surface);
+            padding: 24px;
         }
 
-        #drop-zone {
-            border: 1.5px dashed var(--border-med);
-            border-radius: var(--radius);
-            padding: clamp(36px, 8vw, 60px) 20px;
-            background: var(--surface);
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s ease;
+        /* Upload */
 
+        #drop-zone {
+            min-height: 210px;
+            border: 1px dashed #cfcfcf;
+            border-radius: 8px;
+            background: #fafafa;
+            padding: 34px 20px;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            text-align: center;
+            transition: border-color .15s ease, background-color .15s ease;
         }
 
         #drop-zone:hover,
         #drop-zone.dragging {
-            border-color: var(--text);
-            background: #efefef;
+            border-color: #111;
+            background: #f5f5f5;
         }
 
         .dz-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 13px;
+            display: grid;
+            place-items: center;
             border: 1px solid var(--border);
-            background: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 22px;
+            border-radius: 8px;
+            background: #fff;
+            color: #555;
+            font-size: 15px;
         }
 
         .dz-title {
             font-size: 14px;
             font-weight: 600;
+            letter-spacing: -.015em;
         }
 
         .dz-sub {
+            margin-top: 6px;
+            color: var(--light);
             font-size: 12px;
-            color: var(--text-light);
         }
 
+        /* Controls */
+
         .controls {
-            margin-top: 14px;
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
         }
 
         .btn {
-            flex: 1;
-            border: none;
-            border-radius: var(--radius-sm);
-            padding: 11px 16px;
-            font-family: inherit;
-            font-size: 13px;
+            min-height: 38px;
+            border-radius: 7px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.15s ease;
-
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
+            transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #f5f5f5;
+            border-color: var(--border-hover);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid #111;
+            outline-offset: 2px;
         }
 
         .btn-dark {
-            background: var(--text);
-            color: white;
+            margin-left: auto;
+            background: #111;
+            border-color: #111;
+            color: #fff;
         }
 
-        .btn-dark:hover {
-            opacity: 0.88;
-        }
-
-        .btn-secondary {
-            background: white;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-secondary:hover {
-            background: var(--surface);
+        .btn-dark:hover:not(:disabled) {
+            background: #2a2a2a;
+            border-color: #2a2a2a;
         }
 
         .btn-danger {
-            background: var(--red-bg);
-            border: 1px solid var(--red-border);
-            color: var(--red);
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: #f2d2cf;
         }
 
-        .btn-danger:hover {
-            background: #fee2e2;
+        .btn-danger:hover:not(:disabled) {
+            background: #fff0ee;
+            border-color: #e8bbb6;
         }
+
+        .btn:disabled {
+            opacity: .38;
+            cursor: not-allowed;
+        }
+
+        /* Camera */
 
         #camera-container {
-            margin-top: 18px;
             display: none;
+            margin-top: 16px;
         }
 
         .camera-wrapper {
             position: relative;
             overflow: hidden;
-            border-radius: var(--radius);
-            background: #111827;
-            aspect-ratio: 16/10;
             border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #111;
+            aspect-ratio: 16 / 10;
         }
 
         video {
@@ -266,165 +299,382 @@
         .scan-frame::after,
         .scan-corner-bl,
         .scan-corner-br {
-            content: '';
+            content: "";
             position: absolute;
             width: 20%;
             height: 20%;
-            border-color: white;
+            border-color: #fff;
             border-style: solid;
         }
 
         .scan-frame::before {
             top: 0;
             left: 0;
-            border-width: 3px 0 0 3px;
+            border-width: 2px 0 0 2px;
         }
 
         .scan-frame::after {
             top: 0;
             right: 0;
-            border-width: 3px 3px 0 0;
+            border-width: 2px 2px 0 0;
         }
 
         .scan-corner-bl {
             bottom: 0;
             left: 0;
-            border-width: 0 0 3px 3px;
+            border-width: 0 0 2px 2px;
         }
 
         .scan-corner-br {
             bottom: 0;
             right: 0;
-            border-width: 0 3px 3px 0;
+            border-width: 0 2px 2px 0;
         }
 
         .camera-actions {
             display: flex;
-            gap: 10px;
-            margin-top: 12px;
+            gap: 8px;
+            margin-top: 10px;
         }
 
-        .status {
-            margin-top: 14px;
-            min-height: 22px;
+        /* Status */
 
+        .status {
+            min-height: 20px;
+            margin-top: 16px;
             display: flex;
             align-items: center;
-            gap: 8px;
-
-            font-size: 13px;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 12px;
             font-weight: 500;
         }
 
-        .file-list {
-            margin-top: 18px;
+        /* Files */
 
+        .file-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 7px;
+            margin-top: 13px;
         }
 
         .file-item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-
-            padding: 10px;
-
+            min-height: 58px;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
-            gap: 12px;
-
+            gap: 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #fff;
             cursor: grab;
+            transition: border-color .15s ease, background-color .15s ease;
+        }
+
+        .file-item:hover {
+            border-color: var(--border-hover);
+            background: #fcfcfc;
+        }
+
+        .file-item:active {
+            cursor: grabbing;
         }
 
         .file-number {
-            width: 28px;
-            height: 28px;
-            border-radius: 999px;
-            background: var(--text);
-            color: white;
-
-            font-size: 12px;
+            width: 23px;
+            flex: 0 0 23px;
+            color: #999;
+            font-size: 11px;
             font-weight: 600;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            text-align: center;
         }
 
         .file-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
             border: 1px solid var(--border);
-            background: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 18px;
-            color: var(--text-muted);
+            border-radius: 6px;
+            color: #555;
+            font-size: 14px;
         }
 
         .file-name {
+            min-width: 0;
             flex: 1;
-            font-size: 13px;
             overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: -.005em;
         }
 
         .remove-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            border: 1px solid var(--red-border);
-            background: var(--red-bg);
-            color: var(--red);
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            color: #999;
             cursor: pointer;
-            transition: 0.15s ease;
+            transition: background-color .15s ease, color .15s ease;
         }
 
         .remove-btn:hover {
-            background: #fee2e2;
+            background: #f5f5f5;
+            color: var(--danger);
         }
 
         .hint {
-            margin-top: 14px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-light);
+            margin-top: 11px;
+            color: var(--light);
+            font-size: 11px;
+            text-align: left;
         }
 
         .app-footer {
-            margin-top: 22px;
-
-            display: flex;
-            align-items: center;
-            gap: 6px;
-
-            font-size: 12px;
-            color: var(--text-light);
+            margin-top: 24px;
+            color: #aaa;
+            font-size: 11px;
         }
 
         .footer-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 999px;
-            background: var(--text-light);
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            margin: 0 7px 2px;
+            border-radius: 50%;
+            background: #bbb;
         }
 
-        @media(max-width: 640px) {
+        /* ── Welcome screen ── */
 
-            .controls,
-            .camera-actions {
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle corner dots */
+        .welcome-screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #e5e5e5 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .welcome-inner {
+            width: min(100%, 640px);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: welcomeIn 0.55s ease both;
+        }
+
+        @keyframes welcomeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-mark {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 28px;
+            display: grid;
+            place-items: center;
+            background: #111;
+            color: #fff;
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.04em;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .welcome-eyebrow {
+            margin-bottom: 16px;
+            color: #999;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+        }
+
+        .welcome-title {
+            max-width: 560px;
+            margin: 0 auto;
+            font-size: clamp(34px, 6.5vw, 52px);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -.06em;
+        }
+
+        .welcome-description {
+            max-width: 440px;
+            margin: 18px auto 0;
+            color: #737373;
+            font-size: 14px;
+            line-height: 1.7;
+            letter-spacing: -.01em;
+        }
+
+        /* feature pills */
+        .welcome-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .welcome-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fafafa;
+            color: #555;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .welcome-pill i {
+            font-size: 10px;
+            color: #888;
+        }
+
+        .welcome-actions {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .welcome-button {
+            min-height: 44px;
+            padding: 0 28px;
+            border: 1px solid #111;
+            border-radius: 8px;
+            background: #111;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-button:hover {
+            background: #292929;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .welcome-button:active {
+            transform: translateY(0);
+        }
+
+        .welcome-note {
+            margin-top: 18px;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* visibility */
+
+        .main-app {
+            display: none;
+        }
+
+        .main-app.visible {
+            display: block;
+        }
+
+        .welcome-screen.hidden {
+            display: none;
+        }
+
+        /* ── Responsive ── */
+
+        @media (max-width: 560px) {
+            .page {
+                padding: 28px 18px 50px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .tool-card {
+                padding: 16px;
+            }
+
+            .controls {
                 flex-direction: column;
             }
 
-            .btn {
+            .btn,
+            .btn-dark {
                 width: 100%;
+                margin-left: 0;
+            }
+
+            #drop-zone {
+                min-height: 180px;
+            }
+
+            .welcome-screen {
+                padding: 36px 20px;
+            }
+
+            .welcome-title {
+                font-size: 36px;
+            }
+
+            .welcome-description {
+                font-size: 13px;
+            }
+
+            .welcome-actions {
+                margin-top: 28px;
+            }
+
+            .welcome-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .welcome-pills {
+                gap: 6px;
             }
         }
     </style>
@@ -432,113 +682,164 @@
 
 <body>
 
-    <div class="back-link">
-        <a href="https://vinstools.vercel.app/">
-            <i class="fas fa-arrow-left"></i>
-            vinstools
-        </a>
-    </div>
+    <!-- ════════ WELCOME ════════ -->
+    <section class="welcome-screen" id="welcome-screen">
+        <div class="welcome-inner">
+            <div class="welcome-mark">V</div>
 
-    <div class="app-header">
+            <div class="welcome-eyebrow">VinsTools / PDF</div>
 
-        <div class="logo-icon">
-            <i class="fas fa-file-pdf"></i>
-        </div>
+            <h1 class="welcome-title">Merge PDFs &amp; images in seconds.</h1>
 
-        <div>
-            <h1>PDF Merger</h1>
-            <p>Merge PDF and image files into one document</p>
-        </div>
+            <p class="welcome-description">
+                Combine PDF and image files into one document.
+                Everything runs in your browser — nothing is uploaded.
+            </p>
 
-    </div>
-
-    <div class="card">
-
-        <div id="drop-zone">
-
-            <div class="dz-icon">
-                <i class="fas fa-cloud-arrow-up"></i>
+            <div class="welcome-pills">
+                <span class="welcome-pill"><i class="fas fa-shield-halved"></i> Private</span>
+                <span class="welcome-pill"><i class="fas fa-bolt"></i> Instant</span>
+                <span class="welcome-pill"><i class="fas fa-ban"></i> No install</span>
+                <span class="welcome-pill"><i class="fas fa-camera"></i> Camera support</span>
             </div>
 
-            <div class="dz-title">
-                Drop files here or click to upload
+            <div class="welcome-actions">
+                <button class="welcome-button" id="start-btn">
+                    Get started
+                    <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+                </button>
             </div>
 
-            <div class="dz-sub">
-                PDF, PNG, JPG, WEBP supported
+            <div class="welcome-note">
+                Free · Browser-based · No account needed
             </div>
-
         </div>
+    </section>
 
-        <input type="file" id="file-input" multiple hidden accept=".pdf,image/*">
+    <!-- ════════ MAIN APP ════════ -->
+    <div class="main-app" id="main-app">
+        <main class="page">
+            <div class="page-inner">
 
-        <div class="controls">
+                <!-- Back + breadcrumb on the same row -->
+                <div class="top-bar">
+                    <div class="breadcrumb">VinsTools / PDF</div>
+                    <button class="welcome-back" id="back-btn">← Welcome</button>
+                </div>
 
-            <button id="camera-btn" class="btn btn-secondary">
-                <i class="fas fa-camera"></i>
-                Use Camera
-            </button>
+                <section class="hero">
+                    <h1>PDF Merger</h1>
+                    <p>
+                        Combine PDF and image files into one document.
+                        Files are processed directly in your browser.
+                    </p>
+                </section>
 
-            <button id="clear-btn" class="btn btn-danger">
-                <i class="fas fa-trash"></i>
-                Clear
-            </button>
+                <section class="tool-section">
+                    <div class="section-title">Merge files</div>
 
-            <button id="merge-btn" class="btn btn-dark" disabled>
-                <i class="fas fa-file-export"></i>
-                Merge & Download
-            </button>
+                    <div class="tool-card">
 
-        </div>
+                        <div id="drop-zone">
+                            <div class="dz-icon">
+                                <i class="fa-regular fa-file-pdf"></i>
+                            </div>
+                            <div class="dz-title">Drop files here or click to upload</div>
+                            <div class="dz-sub">PDF, PNG, JPG, WEBP supported</div>
+                        </div>
 
-        <div id="camera-container">
+                        <input
+                            type="file"
+                            id="file-input"
+                            multiple
+                            hidden
+                            accept=".pdf,image/*"
+                        >
 
-            <div class="camera-wrapper">
+                        <div class="controls">
+                            <button id="camera-btn" class="btn">
+                                <i class="fa-solid fa-camera"></i>
+                                Use Camera
+                            </button>
 
-                <video id="camera" autoplay playsinline muted></video>
+                            <button id="clear-btn" class="btn btn-danger">
+                                <i class="fa-regular fa-trash-can"></i>
+                                Clear
+                            </button>
 
-                <div class="scan-overlay">
-                    <div class="scan-frame">
-                        <div class="scan-corner-bl"></div>
-                        <div class="scan-corner-br"></div>
+                            <button id="merge-btn" class="btn btn-dark" disabled>
+                                <i class="fa-solid fa-arrow-right"></i>
+                                Merge &amp; Download
+                            </button>
+                        </div>
+
+                        <div id="camera-container">
+                            <div class="camera-wrapper">
+                                <video id="camera" autoplay playsinline muted></video>
+                                <div class="scan-overlay">
+                                    <div class="scan-frame">
+                                        <div class="scan-corner-bl"></div>
+                                        <div class="scan-corner-br"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="camera-actions">
+                                <button id="capture-btn" class="btn btn-dark">
+                                    <i class="fa-solid fa-circle-dot"></i>
+                                    Capture
+                                </button>
+                                <button id="stop-camera-btn" class="btn btn-danger">
+                                    <i class="fa-solid fa-stop"></i>
+                                    Stop Camera
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="status" id="status"></div>
+
+                        <div class="file-list" id="file-list"></div>
+
+                        <div class="hint">
+                            Drag files to change their merge order.
+                        </div>
+
                     </div>
+                </section>
+
+                <div class="app-footer">
+                    <span>vinstools</span>
+                    <span class="footer-dot"></span>
+                    <span>Simple. Fast. Free.</span>
                 </div>
 
             </div>
-
-            <div class="camera-actions">
-
-                <button id="capture-btn" class="btn btn-dark">
-                    <i class="fas fa-circle-dot"></i>
-                    Capture
-                </button>
-
-                <button id="stop-camera-btn" class="btn btn-danger">
-                    <i class="fas fa-stop-circle"></i>
-                    Stop Camera
-                </button>
-
-            </div>
-
-        </div>
-
-        <div class="status" id="status"></div>
-
-        <div class="file-list" id="file-list"></div>
-
-        <div class="hint">
-            ↕️ Drag files to reorder before merging
-        </div>
-
-    </div>
-
-    <div class="app-footer">
-        <span>vinstools</span>
-        <span class="footer-dot"></span>
-        <span>Simple. Fast. Free.</span>
+        </main>
     </div>
 
     <script>
+        /* ── Welcome / Main toggle ── */
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainApp = document.getElementById('main-app');
+        const startBtn = document.getElementById('start-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        function showMain() {
+            welcomeScreen.classList.add('hidden');
+            mainApp.classList.add('visible');
+            window.scrollTo(0, 0);
+        }
+
+        function showWelcome() {
+            mainApp.classList.remove('visible');
+            welcomeScreen.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        startBtn.addEventListener('click', showMain);
+        backBtn.addEventListener('click', showWelcome);
+
+        /* ── PDF Merger logic ── */
         const dropZone = document.getElementById('drop-zone');
         const fileInput = document.getElementById('file-input');
         const fileList = document.getElementById('file-list');
@@ -559,26 +860,22 @@
         let stream = null;
 
         function showStatus(type, message) {
-
             const icons = {
                 loading: '<i class="fas fa-spinner fa-spin"></i>',
                 success: '<i class="fas fa-circle-check"></i>',
                 error: '<i class="fas fa-triangle-exclamation"></i>'
             };
-
             const colors = {
                 loading: '#6b7280',
                 success: '#15803d',
                 error: '#b91c1c'
             };
-
             status.innerHTML = `${icons[type]} ${message}`;
             status.style.color = colors[type];
         }
 
         new Sortable(fileList, {
             animation: 150,
-
             onEnd: () => {
                 reorderFiles();
                 updateNumbers();
@@ -598,341 +895,180 @@
             });
         });
 
-        dropZone.addEventListener('dragenter', () => {
-            dropZone.classList.add('dragging');
-        });
-
-        dropZone.addEventListener('dragover', () => {
-            dropZone.classList.add('dragging');
-        });
-
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('dragging');
-        });
-
+        dropZone.addEventListener('dragenter', () => dropZone.classList.add('dragging'));
+        dropZone.addEventListener('dragover', () => dropZone.classList.add('dragging'));
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragging'));
         dropZone.addEventListener('drop', e => {
-
             dropZone.classList.remove('dragging');
-
             handleFiles(e.dataTransfer.files);
         });
 
         function handleFiles(files) {
-
             let count = 0;
-
             for (let file of files) {
-
-                file.id = Math.random()
-                    .toString(36)
-                    .substr(2, 9);
-
+                file.id = Math.random().toString(36).substr(2, 9);
                 filesArray.push(file);
-
                 renderFileItem(file);
-
                 count++;
             }
-
             updateNumbers();
             updateUI();
-
             if (count > 0) {
                 showStatus("success", `${count} file(s) added`);
             }
         }
 
         function renderFileItem(file) {
-
             const div = document.createElement('div');
-
             div.className = 'file-item';
             div.dataset.id = file.id;
 
-            const icon =
-                file.type === "application/pdf"
-                    ? 'fa-file-pdf'
-                    : 'fa-image';
+            const icon = file.type === "application/pdf" ? 'fa-file-pdf' : 'fa-image';
 
             div.innerHTML = `
                 <div class="file-number">0</div>
-
                 <div class="file-icon">
                     <i class="fas ${icon}"></i>
                 </div>
-
-                <div class="file-name">
-                    ${file.name}
-                </div>
-
+                <div class="file-name">${file.name}</div>
                 <button class="remove-btn">
                     <i class="fas fa-xmark"></i>
                 </button>
             `;
 
-            div.querySelector('.remove-btn')
-                .onclick = () => removeFile(file.id);
-
+            div.querySelector('.remove-btn').onclick = () => removeFile(file.id);
             fileList.appendChild(div);
         }
 
         function removeFile(id) {
-
-            filesArray =
-                filesArray.filter(f => f.id !== id);
-
-            document.querySelector(`[data-id="${id}"]`)
-                .remove();
-
+            filesArray = filesArray.filter(f => f.id !== id);
+            document.querySelector(`[data-id="${id}"]`).remove();
             updateNumbers();
             updateUI();
         }
 
         function updateNumbers() {
-
-            document.querySelectorAll('.file-item')
-                .forEach((el, i) => {
-
-                    el.querySelector('.file-number')
-                        .textContent = i + 1;
-                });
+            document.querySelectorAll('.file-item').forEach((el, i) => {
+                el.querySelector('.file-number').textContent = i + 1;
+            });
         }
 
         function reorderFiles() {
-
-            const ids =
-                [...document.querySelectorAll('.file-item')]
-                    .map(el => el.dataset.id);
-
-            filesArray =
-                ids.map(id =>
-                    filesArray.find(f => f.id === id)
-                );
+            const ids = [...document.querySelectorAll('.file-item')].map(el => el.dataset.id);
+            filesArray = ids.map(id => filesArray.find(f => f.id === id));
         }
 
         function updateUI() {
-            mergeBtn.disabled =
-                filesArray.length === 0;
+            mergeBtn.disabled = filesArray.length === 0;
         }
 
         clearBtn.onclick = () => {
-
             filesArray = [];
-
             fileList.innerHTML = "";
-
             updateUI();
-
             showStatus("success", "Files cleared");
         };
 
         cameraBtn.onclick = async () => {
-
             cameraContainer.style.display = "block";
-
             try {
-
-                stream =
-                    await navigator.mediaDevices
-                        .getUserMedia({
-                            video: {
-                                facingMode: "environment"
-                            }
-                        });
-
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "environment" }
+                });
                 video.srcObject = stream;
-
             } catch {
-
-                showStatus(
-                    "error",
-                    "Camera not available."
-                );
+                showStatus("error", "Camera not available.");
             }
         };
 
         function stopCamera() {
-
             if (stream) {
-
-                stream.getTracks()
-                    .forEach(t => t.stop());
-
+                stream.getTracks().forEach(t => t.stop());
                 stream = null;
             }
         }
 
         stopCameraBtn.onclick = () => {
-
             stopCamera();
-
             cameraContainer.style.display = "none";
         };
 
         captureBtn.onclick = () => {
-
-            const canvas =
-                document.createElement('canvas');
-
+            const canvas = document.createElement('canvas');
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
 
-            const ctx = canvas.getContext('2d');
-
-            ctx.drawImage(video, 0, 0);
-
-            const dataUrl =
-                canvas.toDataURL("image/png");
-
+            const dataUrl = canvas.toDataURL("image/png");
             fetch(dataUrl)
                 .then(res => res.arrayBuffer())
                 .then(buffer => {
-
-                    const file = new File(
-                        [buffer],
-                        `capture_${Date.now()}.png`,
-                        { type: "image/png" }
-                    );
-
+                    const file = new File([buffer], `capture_${Date.now()}.png`, { type: "image/png" });
                     handleFiles([file]);
                 });
 
             stopCamera();
-
             cameraContainer.style.display = "none";
-
-            showStatus(
-                "success",
-                "Image captured successfully"
-            );
+            showStatus("success", "Image captured successfully");
         };
 
         async function fileToPngBuffer(file) {
-
             const img = new Image();
-
-            const url =
-                URL.createObjectURL(file);
-
+            const url = URL.createObjectURL(file);
             return new Promise(resolve => {
-
                 img.onload = () => {
-
-                    const canvas =
-                        document.createElement('canvas');
-
+                    const canvas = document.createElement('canvas');
                     canvas.width = img.width;
                     canvas.height = img.height;
-
-                    canvas
-                        .getContext('2d')
-                        .drawImage(img, 0, 0);
-
+                    canvas.getContext('2d').drawImage(img, 0, 0);
                     canvas.toBlob(async blob => {
-
-                        const buffer =
-                            await blob.arrayBuffer();
-
-                        resolve(buffer);
-
+                        resolve(await blob.arrayBuffer());
                     }, "image/png");
                 };
-
                 img.src = url;
             });
         }
 
         mergeBtn.onclick = async () => {
-
             if (!filesArray.length) {
-                showStatus(
-                    "error",
-                    "Please add files first."
-                );
+                showStatus("error", "Please add files first.");
                 return;
             }
 
             mergeBtn.disabled = true;
-
-            showStatus(
-                "loading",
-                "Merging files..."
-            );
+            showStatus("loading", "Merging files...");
 
             const { PDFDocument } = PDFLib;
-
-            const mergedPdf =
-                await PDFDocument.create();
+            const mergedPdf = await PDFDocument.create();
 
             for (const file of filesArray) {
-
-                if (
-                    file.type === "application/pdf"
-                ) {
-
-                    const buffer =
-                        await file.arrayBuffer();
-
-                    const pdf =
-                        await PDFDocument.load(buffer);
-
-                    const pages =
-                        await mergedPdf.copyPages(
-                            pdf,
-                            pdf.getPageIndices()
-                        );
-
-                    pages.forEach(p =>
-                        mergedPdf.addPage(p)
-                    );
-
+                if (file.type === "application/pdf") {
+                    const buffer = await file.arrayBuffer();
+                    const pdf = await PDFDocument.load(buffer);
+                    const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                    pages.forEach(p => mergedPdf.addPage(p));
                     continue;
                 }
 
-                const pngBuffer =
-                    await fileToPngBuffer(file);
-
-                const img =
-                    await mergedPdf.embedPng(pngBuffer);
-
-                const page =
-                    mergedPdf.addPage([
-                        img.width,
-                        img.height
-                    ]);
-
+                const pngBuffer = await fileToPngBuffer(file);
+                const img = await mergedPdf.embedPng(pngBuffer);
+                const page = mergedPdf.addPage([img.width, img.height]);
                 page.drawImage(img, {
-                    x: 0,
-                    y: 0,
+                    x: 0, y: 0,
                     width: img.width,
                     height: img.height
                 });
             }
 
-            const pdfBytes =
-                await mergedPdf.save();
-
-            const blob = new Blob(
-                [pdfBytes],
-                { type: "application/pdf" }
-            );
-
-            const link =
-                document.createElement('a');
-
-            link.href =
-                URL.createObjectURL(blob);
-
+            const pdfBytes = await mergedPdf.save();
+            const blob = new Blob([pdfBytes], { type: "application/pdf" });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
             link.download = "merged.pdf";
-
             link.click();
 
             mergeBtn.disabled = false;
-
-            showStatus(
-                "success",
-                "PDF merged successfully!"
-            );
+            showStatus("success", "PDF merged successfully!");
         };
     </script>
 
